@@ -47,8 +47,7 @@ const isPreset = (value) =>
 
 /**
  * Resolve the automatic quality tier from boot-time browser/device facts.
- * - Touch-only devices (phones/tablets): `low` when memory/cores are modest or
- *   unknown, `balanced` on high-memory tablets.
+ * - Touch-only devices (phones/tablets): `low`.
  * - Desktops: `low` on <=4 GB or <=4-core machines, `balanced` on modest 6–8
  *   core / <=8 GB laptops (e.g. base Airs where Safari omits `deviceMemory`),
  *   `high` on capable desktops (or when neither memory nor core count is
@@ -63,10 +62,8 @@ export function resolveAutoQuality(browser) {
     ? browser.hardwareConcurrency
     : undefined;
   if (browser.touchOnly === true) {
-    if ((mem !== undefined && mem <= 4) || (cores !== undefined && cores <= 4))
-      return 'low';
-    if (mem === undefined && cores === undefined) return 'low';
-    return 'balanced';
+    // This fork starts phones and tablets light; Display can raise it.
+    return 'low';
   }
   if (browser.touchOnly === false) {
     if ((mem !== undefined && mem <= 4) || (cores !== undefined && cores <= 4))

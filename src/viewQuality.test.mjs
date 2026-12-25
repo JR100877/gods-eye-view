@@ -72,7 +72,7 @@ test('Auto resolves from the boot probe, including mobile, low-end Macs, and des
     [{ ...desktop, hardwareConcurrency: 4 }, 'low', 1],
     [{ ...desktop, deviceMemory: 4 }, 'low', 1],
     [{ ...desktop, deviceMemory: 8 }, 'balanced', 1.5],
-    [{ ...desktop, touchOnly: true, deviceMemory: 8 }, 'balanced', 1.5],
+    [{ ...desktop, touchOnly: true, deviceMemory: 8 }, 'low', 1],
     [{ ...desktop, touchOnly: true, deviceMemory: 4 }, 'low', 1],
     [{ ...desktop, touchOnly: true }, 'low', 1],
     [{ ...desktop, devicePixelRatio: 1 }, 'high', 1],
@@ -270,7 +270,7 @@ test('resetQualityPreset reapplies the resolved Auto tier patch', () => {
     quality: {
       probe: () => ({
         browser: {
-          touchOnly: true,
+          touchOnly: false,
           hardwareConcurrency: 8,
           devicePixelRatio: 2,
         },

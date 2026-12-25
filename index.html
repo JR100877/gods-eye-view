@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-locale-pending>
+<html lang="en" translate="no" data-locale-pending>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +13,8 @@
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
+  <!-- Browser translation turns icon ligatures into words. -->
+  <meta name="google" content="notranslate" />
   <meta name="theme-color" content="#0a0a0f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -50,6 +52,7 @@
     </div>
   </div>
 
+  <script type="module" src="/src/shaderRecovery.js"></script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
